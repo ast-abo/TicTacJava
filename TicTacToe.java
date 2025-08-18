@@ -4,36 +4,38 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class Gui {
+public class TicTacToe {
 
-    static Boolean[] XTurn = { true };
+    public boolean IsXTurn = true;
 
-    public static boolean GetXTurn() {
-        return XTurn[0];
-    }
-    
-    public static void SetXTurn(boolean value) {
-        XTurn[0] = value;
+    public void actionPerformed(ActionEvent e) {
+
     }
 
-    public static JButton CreateButton() {
-        JButton button = new JButton();
-        button.addActionListener(new ActionListener() {
+    public JButton CreateButton() {
+        JButton Button = new JButton();
+        Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                Boolean Clicked = false;
-                if (!Clicked) {
+                if (!Button.getText().isEmpty()) {
                     return;
                 }
-                boolean test = GetXTurn();
-                System.out.println(test);
-                Clicked = true;
+
+                if (IsXTurn) {
+                    Button.setText("X");
+                    IsXTurn = false;
+                } else {
+                    Button.setText("O");
+                    IsXTurn = true;
+                }
             }
         });
-        return button;
+        return Button;
     }
 
-    public static void CreateGui() {
+
+
+    public void CreateGui() {
         JFrame Frame = new JFrame("Tic Tac Java");
         Frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         Frame.setSize(200, 200);
@@ -48,7 +50,7 @@ public class Gui {
     }
 
     public static void main(String[] args) {
-        CreateGui();
-
+        TicTacToe Game = new TicTacToe();
+        Game.CreateGui();
     }
 }
